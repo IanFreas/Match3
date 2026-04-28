@@ -1,0 +1,12 @@
+# CMake build directories
+build/
+out/
+.cmake/
+
+# Executables
+match3
+match3.exe
+
+# OS generated files
+.DS_Store
+Thumbs.db
