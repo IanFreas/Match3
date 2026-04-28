@@ -62,7 +62,7 @@ void game_render(void) {
 
 [[nodiscard]] static bool resolve_matches(void) {
     bool found_match = false;
-    bool remove[GRID_SIZE][GRID_SIZE] = {false};
+    bool remove[GRID_SIZE][GRID_SIZE] = {{false}};
 
     // Find Horizontal Matches
     for (int y = 0; y < GRID_SIZE; y++) {
@@ -120,7 +120,7 @@ static void try_swap(int dx, int dy) {
     // Adding in a 1 second sleep to show what's actually happening on the screen
     
     game_render();
-    SLEEP_SEC(1);
+    sleep_ms(3000);
 
     // If no match occurs, revert swap
     if (!resolve_matches()) {

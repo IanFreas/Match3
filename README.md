@@ -29,4 +29,6 @@ cmake --build .
 ./match3   # (or .\match3.exe on Windows)
 
 
-
+#debug compile
+cmake .. -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang-22
+lldb match3
