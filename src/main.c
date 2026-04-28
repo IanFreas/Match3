@@ -7,7 +7,7 @@
 #define SLEEP_MS(x) Sleep(x)
 #else
 #include <unistd.h>
-#define SLEEP_MS(x) usleep((x) * 1000)
+#define SLEEP_MS(x) sleep((x) * 1000)
 #endif
 
 int main(void) {
