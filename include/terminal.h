@@ -15,4 +15,6 @@ void terminal_init(void);
 void terminal_restore(void);
 KeyInput get_keypress(void);
 
+void sleep_ms(int ms);
+
 #endif // TERMINAL_H

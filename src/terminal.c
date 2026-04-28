@@ -10,6 +10,10 @@ static DWORD orig_in_mode;
 static HANDLE hOut;
 static HANDLE hIn;
 
+void sleep_ms(int ms) {
+    Sleep(ms);
+}
+
 void terminal_init(void) {
     hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     hIn = GetStdHandle(STD_INPUT_HANDLE);
@@ -46,8 +50,16 @@ KeyInput get_keypress(void) {
 #include <termios.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <time.h> // <-- Needed for nanosleep
 
 static struct termios orig_termios;
+
+void sleep_ms(int ms) {
+    struct timespec ts;
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (ms % 1000) * 1000000;
+    nanosleep(&ts, nullptr);
+}
 
 void terminal_init(void) {
     tcgetattr(STDIN_FILENO, &orig_termios);
