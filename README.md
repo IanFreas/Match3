@@ -23,6 +23,10 @@ A cross-platform terminal-based Match 3 game written in C23.
 ```bash
 mkdir build
 cd build
+cmake .. -G Ninja -DCMAKE_C_COMPILER=clang # if on windows
 cmake .. -DCMAKE_C_COMPILER=clang-22
 cmake --build .
 ./match3   # (or .\match3.exe on Windows)
+
+
+
