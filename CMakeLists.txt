@@ -1,10 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(Match3Terminal VERSION 1.0 LANGUAGES C)
 
-# Enforce C23 Standard (Current as of May 2026)
-set(CMAKE_C_STANDARD 23)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
+# Force Clang/GCC to use C23, bypassing CMake's internal checks
+add_compile_options(-std=c23)
 
 # Add compiler warnings
 if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU")
